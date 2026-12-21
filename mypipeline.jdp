@@ -1,25 +1,16 @@
+
 pipeline {
     agent any
+
     stages {
-        stage ('PULL STAGE') {
+
+        stage('PULL STAGE') {
             steps {
+                git 'https://github.com/chetanraval07/CDEC-B35-jenkins.git'
+
                 echo "PULL SUCCESS"
             }
         }
-        stage ('BUILD') {
-            steps {
-                echo "BUILD SUCCESS"
-            }
-        }
-        stage ('TEST STAGE') {
-            steps {
-                echo "TEST SUCCESS"
-            }
-        }
-        stage ('DEPLOY STAGE') {
-            steps {
-                echo "DEPLOY SUCCESS"
-            }
-        }
+
     }
 }
