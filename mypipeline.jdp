@@ -43,7 +43,7 @@ pipeline {
 
         stage('DEPLOY STAGE') {
             steps {
-                echo "DEPLOY SUCCESs"
+                echo "DEPLOY SUCCESS"
             }
         }
     }
