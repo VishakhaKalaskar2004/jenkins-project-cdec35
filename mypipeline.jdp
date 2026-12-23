@@ -54,7 +54,7 @@ pipeline {
             }
         }
 
-        stage('DEPLOY STAGE') {
+        stage('DEPLOY STAGE1') {
             steps {
                 echo 'DEPLOY SUCCESS'
             }
