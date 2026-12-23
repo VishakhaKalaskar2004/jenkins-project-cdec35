@@ -24,13 +24,14 @@ pipeline {
 
         stage('TEST-Sonarqube-scan') {
             steps {
+                 withSonarQubeenv{
+                     installationName: 'sonarqube'
+                     credentialsId: sonar-cred
                 dir('backend') {
                     sh """
                         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                         -Dsonar.projectKey=sonarqube-1 \
                         -Dsonar.projectName='sonarqube-1' \
-                        -Dsonar.host.url=http://13.207.122.26:9000 \
-                        -Dsonar.token=sqp_0c53d86520b8513acacfcb76706008b259615074
                     """
                 }
 
