@@ -8,7 +8,7 @@ pipeline {
             steps {
                 git 'https://github.com/VishakhaKalaskar2004/jenkins-project-cdec35.git'
 
-                echo "PULL SUCCESS"
+                echo 'PULL SUCCESS'
             }
         }
 
@@ -29,15 +29,15 @@ pipeline {
                     credentialsId: 'sonar-cred'
                 ) {
                     dir('backend') {
-                        sh """
+                        sh '''
                             mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                             -Dsonar.projectKey=sonarqube-1 \
-                            -Dsonar.projectName='sonarqube-1'
-                        """
+                            -Dsonar.projectName=sonarqube-1
+                        '''
                     }
                 }
 
-                echo "TEST SUCCESS"
+                echo 'TEST SUCCESS'
             }
         }
 
@@ -56,7 +56,7 @@ pipeline {
 
         stage('DEPLOY STAGE') {
             steps {
-                echo "DEPLOY SUCCESS"
+                echo 'DEPLOY SUCCESS'
             }
         }
     }
