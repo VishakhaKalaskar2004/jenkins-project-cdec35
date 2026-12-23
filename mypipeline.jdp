@@ -24,15 +24,17 @@ pipeline {
 
         stage('TEST-Sonarqube-scan') {
             steps {
-                 withSonarQubeenv{
-                     installationName: 'sonarqube'
-                     credentialsId: sonar-cred
-                dir('backend') {
-                    sh """
-                        mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                        -Dsonar.projectKey=sonarqube-1 \
-                        -Dsonar.projectName='sonarqube-1' \
-                    """
+                withSonarQubeEnv(
+                    installationName: 'sonarqube',
+                    credentialsId: 'sonar-cred'
+                ) {
+                    dir('backend') {
+                        sh """
+                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                            -Dsonar.projectKey=sonarqube-1 \
+                            -Dsonar.projectName='sonarqube-1'
+                        """
+                    }
                 }
 
                 echo "TEST SUCCESS"
