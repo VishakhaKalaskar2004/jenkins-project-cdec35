@@ -6,7 +6,7 @@ pipeline {
 
         stage('PULL STAGE') {
             steps {
-                git 'https://github.com/chetanraval07/CDEC-B35-jenkins.git'
+                git 'https://github.com/VishakhaKalaskar2004/jenkins-project-cdec35.git'
 
                 echo "PULL SUCCESS"
             }
