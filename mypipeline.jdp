@@ -8,7 +8,7 @@ pipeline {
             steps {
                 git 'https://github.com/VishakhaKalaskar2004/jenkins-project-cdec35.git'
 
-                echo "PULL SUCCESS"
+                echo "PULL SUCCESS 1"
             }
         }
 
