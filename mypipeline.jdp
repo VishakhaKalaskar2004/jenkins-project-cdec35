@@ -7,21 +7,38 @@ pipeline {
         stage('PULL STAGE') {
             steps {
                 git 'https://github.com/chetanraval07/CDEC-B35-jenkins.git'
-        
+
                 echo "PULL SUCCESS"
             }
         }
-        stage ('BUILD') {
+
+        stage('BUILD-Maven') {
             steps {
-                echo "BUILD SUCCESS"
+                dir('backend') {
+                    sh 'java -version'
+                    sh 'mvn -version'
+                    sh 'mvn clean package -DskipTests'
+                }
             }
         }
-        stage ('TEST STAGE') {
+
+        stage('TEST-Sonarqube-scan') {
             steps {
+                dir('backend') {
+                    sh """
+                        mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                        -Dsonar.projectKey=sonarqube-1 \
+                        -Dsonar.projectName='sonarqube-1' \
+                        -Dsonar.host.url=http://13.207.122.26:9000 \
+                        -Dsonar.token=sqp_0c53d86520b8513acacfcb76706008b259615074
+                    """
+                }
+
                 echo "TEST SUCCESS"
             }
         }
-        stage ('DEPLOY STAGE') {
+
+        stage('DEPLOY STAGE') {
             steps {
                 echo "DEPLOY SUCCESS"
             }
