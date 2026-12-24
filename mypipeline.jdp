@@ -6,7 +6,8 @@ pipeline {
 
         stage('PULL STAGE') {
             steps {
-                git 'https://github.com/VishakhaKalaskar2004/jenkins-project-cdec35.git'
+                git branch: 'master',
+                    url: 'https://github.com/VishakhaKalaskar2004/jenkins-project-cdec35.git'
 
                 echo 'PULL SUCCESS'
             }
@@ -54,9 +55,25 @@ pipeline {
             }
         }
 
-        stage('DEPLOY STAGE1') {
+        stage('STORE-ARTIFACT') {
             steps {
-                echo 'DEPLOY SUCCESS'
+                sh '''
+                    aws s3 cp \
+                    backend/target/student-registration-backend-0.0.1-SNAPSHOT.jar \
+                    s3://jenkins-batch35-bkt-vishakha/student-app.jar
+                '''
+
+                echo 'ARTIFACT UPLOADED TO S3 SUCCESSFULLY'
+            }
+        }
+
+        stage('RELEASE-PROCCESS') {
+            steps {
+                timeout(time: 30, unit: 'MINUTES') {
+                    input message: 'Approval is required. Shall we proceed?'
+                }
+
+                echo 'RELEASE APPROVED SUCCESSFULLY'
             }
         }
     }
